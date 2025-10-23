@@ -2,6 +2,12 @@
 
 Lightweight dependency injection for legacy code. Replace `new` with testable factories without major refactoring.
 
+## Video Introduction
+
+[<img src="https://img.youtube.com/vi/inHNZ6tY-3A/maxresdefault.jpg" width="400" alt="Making Legacy Code Testable with ObjectFactory">](https://www.youtube.com/watch?v=inHNZ6tY-3A)
+
+**[Watch: Making Legacy Code Testable with ObjectFactory](https://www.youtube.com/watch?v=inHNZ6tY-3A)** - Learn the problem ObjectFactory solves and see a simple example in action.
+
 ## Overview
 
 ObjectFactory provides a simple way to make untestable legacy code testable by replacing direct instantiation (`new`) with factory calls. This enables test double injection without changing constructors or adding complex dependency injection frameworks.

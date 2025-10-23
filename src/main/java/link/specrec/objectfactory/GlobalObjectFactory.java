@@ -16,6 +16,7 @@ package link.specrec.objectfactory;
 public class GlobalObjectFactory {
     /**
      * Creates a builder for the specified type.
+     * @param <T> The type to create
      * @param type The class to create an instance of
      * @return A CreateBuilder for the specified type
      */
@@ -25,6 +26,8 @@ public class GlobalObjectFactory {
 
     /**
      * Creates a builder for the specified interface type with a concrete implementation.
+     * @param <I> The interface type
+     * @param <T> The implementation type
      * @param interfaceType The interface type to return
      * @param implementationType The concrete implementation class
      * @return A CreateBuilder for the specified interface type

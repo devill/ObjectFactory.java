@@ -7,6 +7,10 @@ import java.util.LinkedList;
 import java.util.Map;
 import java.util.Queue;
 
+/**
+ * A lightweight dependency injection framework for Java that supports constructor injection,
+ * mock injection, and flexible object creation patterns.
+ */
 public class ObjectFactory {
     private static volatile ObjectFactory instance;
     private static final Object lock = new Object();
@@ -14,9 +18,16 @@ public class ObjectFactory {
     private final Map<Class<?>, Queue<Object>> queuedObjects = new HashMap<>();
     private final Map<Class<?>, Object> alwaysObjects = new HashMap<>();
 
+    /**
+     * Creates a new ObjectFactory instance.
+     */
     public ObjectFactory() {
     }
 
+    /**
+     * Gets the singleton instance of the global ObjectFactory.
+     * @return The singleton ObjectFactory instance
+     */
     public static ObjectFactory getInstance() {
         if (instance == null) {
             synchronized (lock) {
@@ -28,10 +39,24 @@ public class ObjectFactory {
         return instance;
     }
 
+    /**
+     * Creates a builder for the specified type.
+     * @param <T> The type to create
+     * @param type The class to create an instance of
+     * @return A CreateBuilder for the specified type
+     */
     public <T> CreateBuilder<T> create(Class<T> type) {
         return new CreateBuilder<>(this, type, type);
     }
 
+    /**
+     * Creates a builder for the specified interface type with a concrete implementation.
+     * @param <I> The interface type
+     * @param <T> The implementation type
+     * @param interfaceType The interface type to return
+     * @param implementationType The concrete implementation class
+     * @return A CreateBuilder for the specified interface type
+     */
     public <I, T extends I> CreateBuilder<I> create(Class<I> interfaceType, Class<T> implementationType) {
         return new CreateBuilder<>(this, interfaceType, implementationType);
     }
@@ -42,6 +67,10 @@ public class ObjectFactory {
         return obj;
     }
 
+    /**
+     * Builder for creating instances with constructor arguments.
+     * @param <I> The type of object to create
+     */
     public static class CreateBuilder<I> {
         private final ObjectFactory factory;
         private final Class<I> interfaceType;
@@ -54,6 +83,11 @@ public class ObjectFactory {
             this.implementationType = implementationType;
         }
 
+        /**
+         * Creates an instance with the specified constructor arguments.
+         * @param args The constructor arguments
+         * @return The created instance
+         */
         public I with(Object... args) {
             return factory.createInternal(interfaceType, (Class<? extends I>) implementationType, args);
         }
@@ -158,19 +192,39 @@ public class ObjectFactory {
         return false;
     }
 
+    /**
+     * Sets a mock object to be returned once for the specified type.
+     * @param <T> The type to mock
+     * @param type The class to set the mock for
+     * @param obj The mock object to return
+     */
     public <T> void setOne(Class<T> type, T obj) {
         queuedObjects.computeIfAbsent(type, k -> new LinkedList<>()).offer(obj);
     }
 
+    /**
+     * Sets a mock object to always be returned for the specified type.
+     * @param <T> The type to mock
+     * @param type The class to set the mock for
+     * @param obj The mock object to always return
+     */
     public <T> void setAlways(Class<T> type, T obj) {
         alwaysObjects.put(type, obj);
     }
 
+    /**
+     * Clears all mock objects for the specified type.
+     * @param <T> The type to clear
+     * @param type The class to clear mocks for
+     */
     public <T> void clear(Class<T> type) {
         alwaysObjects.remove(type);
         queuedObjects.remove(type);
     }
 
+    /**
+     * Clears all mock objects for all types.
+     */
     public void clearAll() {
         alwaysObjects.clear();
         queuedObjects.clear();
